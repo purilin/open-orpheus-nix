@@ -11,7 +11,7 @@
     let
       inherit (nixpkgs) lib;
 
-      version = "0.19.2";
+      version = "0.22.0";
 
       # Only the two Linux architectures with upstream release artifacts.
       systems = [
@@ -24,11 +24,11 @@
       appImages = {
         x86_64-linux = {
           url = "https://github.com/YUCLing/open-orpheus/releases/download/v${version}/open-orpheus-${version}-x86_64.AppImage";
-          hash = "sha256-3nyS+iFmKFU9/WvzmYm0fW2/3hayQHADwqJXU7BZSuY=";
+          hash = "sha256-U/WGUSoaN7YcSm1VJTUrkUdXyWOWN1XegN4ISR+tK88=";
         };
         aarch64-linux = {
           url = "https://github.com/YUCLing/open-orpheus/releases/download/v${version}/open-orpheus-${version}-aarch64.AppImage";
-          hash = "sha256-5iSB6O+lewPAFSpjNylWXaHRv3J1EM6lqf+o56fXOjY=";
+          hash = "sha256-qjtJacCC+tIZGgY5wu+BRHGAU1q7nelJ08mqnPol2DA=";
         };
       };
 
