@@ -6,14 +6,18 @@
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
   };
 
-  outputs = { self, nixpkgs }:
+  outputs =
+    { self, nixpkgs }:
     let
       inherit (nixpkgs) lib;
 
       version = "0.19.2";
 
       # Only the two Linux architectures with upstream release artifacts.
-      systems = [ "x86_64-linux" "aarch64-linux" ];
+      systems = [
+        "x86_64-linux"
+        "aarch64-linux"
+      ];
 
       # Prebuilt AppImage artifacts from GitHub Releases.
       # Hashes are the upstream asset SHA-256 (as published by GitHub).
@@ -36,7 +40,8 @@
       #   binaries on Nix (GTK/NSS/PulseAudio/Wayland etc. are provided by the FHS).
       # - A .desktop file and hicolor icons are layered on top so the app also
       #   shows up in launchers when the package is added to `home.packages`.
-      mkOpenOrpheus = system:
+      mkOpenOrpheus =
+        system:
         let
           pkgs = nixpkgs.legacyPackages.${system};
 
@@ -81,7 +86,11 @@
         in
         pkgs.symlinkJoin {
           name = "open-orpheus-${version}";
-          paths = [ app desktopItem icons ];
+          paths = [
+            app
+            desktopItem
+            icons
+          ];
           meta = with lib; {
             description = "An open-source Netease Cloud Music client";
             homepage = "https://github.com/YUCLing/open-orpheus";
@@ -117,7 +126,13 @@
       #   };
       homeManagerModules = {
         default = self.homeManagerModules.open-orpheus;
-        open-orpheus = { config, lib, pkgs, ... }:
+        open-orpheus =
+          {
+            config,
+            lib,
+            pkgs,
+            ...
+          }:
           let
             pkg = self.packages.${pkgs.stdenv.hostPlatform.system}.open-orpheus;
           in
@@ -136,7 +151,12 @@
                 exec = "open-orpheus %U";
                 icon = "open-orpheus";
                 terminal = false;
-                categories = [ "AudioVideo" "Audio" "Player" "Network" ];
+                categories = [
+                  "AudioVideo"
+                  "Audio"
+                  "Player"
+                  "Network"
+                ];
                 mimeType = [
                   "audio/mpeg"
                   "audio/wav"
@@ -147,9 +167,12 @@
                 ];
               };
 
-              home.file.".local/share/icons/hicolor/256x256/apps/open-orpheus.png".source = "${self}/assets/icon_256.png";
-              home.file.".local/share/icons/hicolor/512x512/apps/open-orpheus.png".source = "${self}/assets/icon_512.png";
-              home.file.".local/share/icons/hicolor/scalable/apps/open-orpheus.svg".source = "${self}/assets/icon.svg";
+              home.file.".local/share/icons/hicolor/256x256/apps/open-orpheus.png".source =
+                "${self}/assets/icon_256.png";
+              home.file.".local/share/icons/hicolor/512x512/apps/open-orpheus.png".source =
+                "${self}/assets/icon_512.png";
+              home.file.".local/share/icons/hicolor/scalable/apps/open-orpheus.svg".source =
+                "${self}/assets/icon.svg";
             };
           };
       };
